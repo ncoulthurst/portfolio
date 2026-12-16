@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eskens Ops · Nathan Coulthurst</title>
-    <meta name="description" content="How I designed, built and rolled out a field service platform that combines visual job planning and service history from two CRMs for 40+ colleagues.">
+    <meta name="description" content="How Nathan Coulthurst designed, built and supports Eskens Ops, a field service platform for 40+ daily users. Explore four team views, claim a sample job and ask about it in chat.">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
     <script>
@@ -542,46 +542,37 @@
                 <div class="wrap">
                     <div class="ops-cover">
                         <div>
-                            <a class="ops-label" href="/projects">← All work &nbsp; / &nbsp; Case study 01</a>
+                            <a class="ops-label" href="/projects">← All work</a>
                             <h1 class="display cs-headline">Eskens Ops</h1>
-                            <p class="cs-lede">When field engineers took over planning their own work, the CRM still showed them only the jobs a planner had assigned. I built Eskens Ops so they could see what needed doing nearby, claim jobs and plan their week on a map.</p>
-                            <div class="cs-chips">
-                                <span class="cs-chip">Next.js</span>
-                                <span class="cs-chip">TypeScript</span>
-                                <span class="cs-chip">shadcn/ui</span>
-                                <span class="cs-chip">Postgres</span>
-                                <span class="cs-chip">Azure</span>
-                                <span class="cs-chip">Python</span>
-                            </div>
-                            <a class="demo-link" href="#ai">Try the AI workflows ↓</a>
+                            <p class="cs-lede">As the sole developer, I designed and built the platform 40+ colleagues use every day to run field service across the UK.</p>
+                            <p class="ops-summary">At Eskens Tinting Solutions, we maintain paint-tinting machines in hundreds of stores. Engineers, the helpdesk, planners and directors can follow the same job from the first call to the monthly report.</p>
+                            <div class="cs-chips"><span class="cs-chip">Next.js</span><span class="cs-chip">React</span><span class="cs-chip">TypeScript</span><span class="cs-chip">shadcn/ui</span><span class="cs-chip">PostgreSQL</span><span class="cs-chip">Azure</span></div>
+                            <div class="ops-links"><a class="demo-link" href="#map">Plan a visit ↓</a><a class="demo-link" href="#ai">Explore the AI demos ↓</a></div>
                         </div>
-                        <figure class="map-preview">
-                            <iframe title="Explore the Eskens Ops field map with sample jobs" src="/assets/ops-field-map.html" sandbox="allow-scripts"></iframe>
-                            <figcaption>Choose a pin and claim a job <a href="#ai">Ask Ops ↓</a></figcaption>
-                        </figure>
+                        <figure class="teams-preview">
+                            <iframe title="Explore sample views for engineers, helpdesk, planners and directors" src="/assets/ops-teams.html" sandbox="allow-scripts"></iframe>
 
+                        </figure>
                     </div>
                 </div>
             </section>
-
-
             <div class="wrap">
                 <dl class="scope">
-                    <div><dt>My role</dt><dd>Product design, full-stack development and rollout</dd></div>
+                    <div><dt>My role</dt><dd>Solo designer and developer</dd></div>
                     <div><dt>Adoption</dt><dd>40+ daily users</dd></div>
                     <div><dt>Scale</dt><dd>30,000+ job records</dd></div>
-                    <div><dt>Delivery</dt><dd>Web and mobile PWA on Azure</dd></div>
+                    <div><dt>Delivery</dt><dd>Web and installable PWA</dd></div>
                 </dl>
             </div>
 
             <section class="section">
                 <div class="wrap">
                     <div class="section-grid">
-                        <h2 class="section-h2">From assignment to planning</h2>
+                        <h2 class="section-h2">Why I built it</h2>
                         <div class="section-body">
-                            <p class="lead">“I’m already visiting this store tomorrow. What else could I pick up on the way?”</p>
-                            <p>Our original process was simple. A planner assigned each job in the CRM, and field technicians saw their own bookings. That worked while the planner made all the decisions. Once engineers had to plan their own days, their schedules left out the very jobs they needed to choose from.</p>
-                            <p>I wanted engineers to be able to answer that question without spending hours comparing addresses and booking dates. I put available jobs on a map and grouped the week’s bookings by store. Engineers could see which calls fit together and claim work while they were still on the road.</p>
+                            <p class="lead">An engineer could drive past a store with an outstanding fault and never know it was there.</p>
+                            <p>In our old CRM, a planner assigned each job and field technicians saw only their own bookings. When engineers took over planning their days, the system still hid the work they needed to choose from.</p>
+                            <p>People kept separate spreadsheets to fill the gap. I wanted an engineer to be able to look at tomorrow’s route, spot work nearby and request a visit before leaving the area.</p>
                         </div>
                     </div>
 
@@ -591,28 +582,94 @@
             <section class="section">
                 <div class="wrap">
                     <div class="section-grid">
-                        <h2 class="section-h2">One job, different decisions</h2>
+                        <h2 class="section-h2">One platform, four teams</h2>
                         <div class="section-body">
-                            <p class="lead">Engineers plan around distance and time. The helpdesk needs to know who can respond to a breakdown. Planners need to see which visits still need booking.</p>
-                            <p>I built separate views around those decisions. Shared shadcn/ui components keep the same ticket, machine history and actions familiar wherever someone opens them. The server checks each person’s role through their signed-in account.</p>
+                            <p class="lead">A breakdown starts as a call, becomes a visit and ends up in a monthly report. What each person needs to see changes along the way.</p>
+
                         </div>
                     </div>
-                    <div class="pipeline cols-3">
-                        <div class="step">
-                            <div class="num">01 / Helpdesk</div>
-                            <h3>Who can take the job?</h3>
-                            <p>The map puts the breakdown beside nearby vans. If the usual engineer is away, the alert goes to the person covering their area.</p>
+
+                    <div class="role-grid">
+                        <article><h3>Helpdesk</h3><p>How urgent is the call? The ticket shows the machine’s response deadline. The team can escalate it to second line or share a live ticket card in chat.</p></article>
+                        <article><h3>Field engineers</h3><p>What fits into my day? My Work opens on the signed-in engineer’s schedule. They can check nearby jobs and see previous fixes on their phone.</p></article>
+                        <article><h3>Planning</h3><p>Which stores are still waiting? Planners can see unbooked revisits, services due and on-call cover alongside the week’s routes. A two-week wait stands out.</p></article>
+                        <article><h3>Directors</h3><p>How much did we resolve remotely? The monthly report groups helpdesk outcomes from Link2 so directors can compare calls resolved by phone with site visits.</p></article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="map">
+                <div class="wrap ops-cover">
+                    <div class="section-body">
+                        <h2 class="section-h2">Planning in the field</h2>
+                        <p class="lead">“I’m in Worthing tomorrow. What else can I pick up while I’m there?”</p>
+                        <p>I grouped jobs by store so engineers could see when one trip would cover two machines. They can request one job or both and give the planner a preferred day.</p>
+                        <p>In production, a phone without signal queues the request and sends it on reconnect. I give each request a unique key so a lost response and a retry can’t file the same claim twice.</p>
+                        <p>Choose the pin marked 2 to request both jobs at one store.</p>
+                    </div>
+                        <figure class="map-preview">
+                            <iframe title="Explore the Eskens Ops field map with sample jobs" src="/assets/ops-field-map.html" sandbox="allow-scripts"></iframe>
+
+                        </figure>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="wrap">
+                    <div class="section-grid">
+                        <h2 class="section-h2">Keeping the work in sync</h2>
+                        <div class="section-body">
+                            <p class="lead">Searching for a store brings up visits from both sides of a CRM change.</p>
+                            <p>I exported our old visit history into PostgreSQL and linked it to current records by store. The person tracing a repeat fault can follow the machine’s history without knowing when we switched systems.</p>
+                            <p>For Link2, I balanced freshness against the cost of reading thousands of records. By default, Ops checks for ticket and order changes every two minutes. Every ten minutes it rereads a wider date range to catch records that disappeared. Scheduled exports fill gaps in the API and send only changed rows.</p>
                         </div>
-                        <div class="step">
-                            <div class="num">02 / Field engineer</div>
-                            <h3>What if I lose signal?</h3>
-                            <p>Engineers can claim work offline. The phone queues the claim and sends it on reconnect. Once the server accepts it, the planner’s view updates live.</p>
+                    </div>
+
+                    <div class="system-flow" aria-label="How records reach the app">
+                        <div><span>01 / Sources</span><strong>Old CRM · Link2</strong><p>One historical import, API updates and scheduled exports</p></div>
+                        <div><span>02 / Storage</span><strong>PostgreSQL · Drizzle</strong><p>Store history, machine records, visits and claims</p></div>
+                        <div><span>03 / Application</span><strong>Next.js · Azure</strong><p>Server-side access checks and live updates to each tab</p></div>
+                    </div>
+                    <div class="section-grid follow-on"><h3>Why one connection?</h3><div class="section-body"><p>At one point, a single tab opened twelve live connections and left the claim button waiting. I moved the components onto one shared stream of server-sent events per tab. PostgreSQL notifications carry changes between app instances.</p></div></div>
+                </div>
+            </section>
+            <section class="section" id="ai">
+                <div class="wrap">
+                    <div class="section-grid">
+                        <h2 class="section-h2">AI where the team works</h2>
+                        <div class="section-body">
+                            <p class="lead">“Who last visited this store?” and “What should I tell the customer?” often come up on the same call. I built two tools so the helpdesk can move from a lookup to a draft without starting over.</p>
                         </div>
-                        <div class="step">
-                            <div class="num">03 / Planning</div>
-                            <h3>Who still needs a visit?</h3>
-                            <p>I put unbooked return visits first, flagged those waiting two weeks or more and separated confirmed bookings from records that need correcting.</p>
-                        </div>
+                    </div>
+                    <div class="demo-intro">
+                        <h3>Ask Ops, nicknamed the Sponge</h3>
+                        <p>Engineers and office staff can open Ask Ops from the top bar and ask in plain English. “Which revisits are waiting?” “Who’s on call on Saturday?” “When was this store last serviced?”</p>
+                        <p>I use TypeSafe’s Jev to work out which question someone is asking. My TypeScript code checks their permissions, looks up the records and puts the answer together. If Jev is unavailable, keyword matching keeps common lookups working.</p>
+                        <p>I use unanswered questions and thumbs-down ratings to decide what to improve next. The feedback log records the question and the user’s roles without attaching their account name.</p>
+                    </div>
+                    <div class="try-sponge">
+                        <p><strong>Try it</strong> · <a href="#map">Claim a job on the map</a>, then ask “What have I got planned?”</p>
+                        <p>Your visit stays marked as requested until a planner confirms it.</p>
+                    </div>
+                    <iframe src="/assets/ops-demo.html#ask" class="ops-demo" title="Ask the Sponge about sample jobs" sandbox="allow-scripts" loading="lazy"></iframe>
+                    <p class="preview-note">All records in these previews are fictional. Responses are simulated.</p>
+                    <div class="demo-intro">
+                        <h3>From a lookup to the Assistant</h3>
+                        <p>Ask Ops can pass a writing task to the Assistant with the original question filled in. I deployed GPT through Microsoft Foundry for work like drafting a customer update or investigating a recurring fault.</p>
+                        <p>An engineer can describe a fault or add a photo. The Assistant can search manuals, FAQs, job sheets and previous tickets. It puts the most likely checks first and can show how often a fix worked in matching records.</p>
+                        <p>I kept access decisions on the server. Each lookup runs with the caller’s permissions. Director figures stay outside the Assistant’s tools, and a build check guards that boundary.</p>
+                    </div>
+                    <div class="ops-gallery">
+                        <article>
+                            <h3>A private workspace</h3>
+                            <p>Try “Fix a machine fault” and open “What I looked up” to see the sample evidence. Choose “Ask the Sponge” to return to quick questions.</p>
+                            <iframe class="assistant-preview" title="Try the private Assistant" src="/assets/ops-demo.html#assistant" sandbox="allow-scripts" loading="lazy"></iframe>
+                        </article>
+                        <article>
+                            <h3>Ask in the conversation</h3>
+                            <p>I put AI where people already work. Type <code>/assistant</code> in a group or direct message to ask about the linked ticket. Everyone in that conversation sees the answer.</p>
+                            <iframe class="messages-preview" title="Try a group chat or direct message" src="/assets/ops-demo.html#messages" sandbox="allow-scripts" loading="lazy"></iframe>
+                        </article>
                     </div>
                 </div>
             </section>
@@ -620,28 +677,30 @@
             <section class="section">
                 <div class="wrap">
                     <div class="section-grid">
-                        <h2 class="section-h2">One store, two CRMs</h2>
+                        <h2 class="section-h2">Designing for a phone</h2>
                         <div class="section-body">
-                            <p class="lead">Search for a store in Ops and you can see its visits before and after the CRM change in one place.</p>
-                            <p>I exported the visit history from our old CRM and imported it into Postgres alongside records from the new system. I made the store the starting point for a search. Someone investigating a recurring fault can look back through previous visits without knowing when we changed systems or which CRM holds the original record.</p>
-                            <p>The old records were a one-off import. The new ones keep changing. I built a sync that checks the current CRM for ticket and order changes every two minutes, reconciles them with a full read every ten and streams updates to open screens.</p>
+                            <p class="lead">The postcode needs to be readable when someone is about to set off. The urgency needs to be visible before they open the job.</p>
+                            <p>I gave the postcode its own line and put the call category next to the store. I use React, Tailwind and shared shadcn/ui components so the same ticket looks familiar in the helpdesk queue and inside a conversation.</p>
+                            <p>Engineers can install Ops on their phones and receive breakdown alerts with the app closed. Office teams use the same release in a browser.</p>
                         </div>
                     </div>
-                    <div class="diagram" role="img" aria-label="An export from the old CRM and ongoing updates from the current CRM feed Postgres. The Next.js app uses those records for store history, scheduling, job claims and alerts.">
-<script type="text/plain">
-flowchart DIR
-    old[Old CRM export] --> db[(Postgres)]
-    crm[Current CRM API] --> db
-    db --> app[Next.js on Azure]:::accent
-    app --> field[Map and schedules]
-    app --> history[Store visit history]
-    app <--> claims[Mobile job claims]
-    app --> alert[Push alerts]
-</script>
-                    </div>
+
                 </div>
             </section>
 
+            <section class="section">
+                <div class="wrap">
+                    <div class="section-grid">
+                        <h2 class="section-h2">Engineering for production</h2>
+                        <div class="section-body">
+                            <p class="lead">I own the path from a change in TypeScript to the version running on Azure App Service.</p>
+                            <p>Staff sign in with Microsoft Entra ID. The Next.js server checks their role before returning protected records. A different URL or a question in chat can’t grant someone a new role.</p>
+                            <p>Before deploying, GitHub Actions runs lint, type checks and over 90 behaviour checks against a temporary PostgreSQL database. The build also generates an in-app handbook from the repository. Documentation checks flag missing coverage before a release.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
             <section class="section">
                 <div class="wrap">
                     <div class="section-grid">
@@ -656,62 +715,25 @@ flowchart DIR
                 </div>
             </section>
 
-            <section class="section" id="ai">
-                <div class="wrap">
-                    <div class="section-grid">
-                        <h2 class="section-h2">AI inside Ops</h2>
-                        <div class="section-body">
-                            <p class="lead">“Who last visited this store?” needs a record. “What should I tell the customer?” needs a draft. I built a way to move between the two without starting over.</p>
-                            <p>For quick questions, Ask Ops uses TypeSafe’s Jev to identify what the person means. My TypeScript code checks their access, looks up the records and formats the answer. For tasks like comparing faults or drafting a reply, I deployed GPT through Microsoft Foundry.</p>
-                        </div>
-                    </div>
-                    <div class="demo-intro">
-                        <h3>Try the workflow</h3>
-                        <p>Claim a job on the map, then ask the Sponge “What have I got planned?” It reads your sample plan, including changes and cancellations. Visits are requests until a planner confirms them. The demo runs in this tab using fictional data and local answers.</p>
-                    </div>
-                    <iframe src="/assets/ops-demo.html" class="ops-demo" title="Try Ask Ops, the Assistant and group chat with fictional data" sandbox="allow-scripts" loading="lazy"></iframe>
-                    <div class="ops-gallery">
-                        <figure>
-                            <a href="/assets/ops-assistant.png" target="_blank" rel="noopener">
-                                <img src="/assets/ops-assistant.png" width="1647" height="933" alt="Assistant new chat with shortcuts for fault finding, drafting replies and asking the Sponge" loading="lazy">
-                            </a>
-                            <figcaption>Assistant · New chat <a href="/assets/ops-assistant.png" target="_blank" rel="noopener">View full size ↗</a></figcaption>
-                            <h3>A private workspace</h3>
-                            <p>I put “Ask the Sponge” in the Assistant for quick lookups. The handoff works both ways. Ask Ops recognises writing tasks and opens the Assistant with the question already filled in.</p>
-                        </figure>
-                        <figure>
-                            <a href="/assets/ops-messages.png" target="_blank" rel="noopener">
-                                <img src="/assets/ops-messages.png" width="1602" height="982" alt="The /assistant command menu inside Messages" loading="lazy">
-                            </a>
-                            <figcaption>Messages · Edited for privacy <a href="/assets/ops-messages.png" target="_blank" rel="noopener">View full size ↗</a></figcaption>
-                            <h3>Ask in the conversation</h3>
-                            <p>I wanted AI to be accessible where people already work. Type <code>/assistant</code> in a direct message or group chat and ask “Have we seen this before?” Recent messages and linked tickets give the question context. The answer comes back to everyone in the conversation.</p>
-                        </figure>
-                    </div>
-                </div>
-            </section>
-
             <section class="section">
                 <div class="wrap">
                     <div class="section-grid">
-                        <h2 class="section-h2">Owning the rollout</h2>
+                        <h2 class="section-h2">My role and impact</h2>
                         <div class="section-body">
-                            <p class="lead">I took the product from the first map to an installable app that 40+ colleagues use daily.</p>
-                            <p>I used Microsoft Entra ID so staff could sign in with their existing accounts. Engineers can install the app on a phone and receive breakdown alerts with the app closed. Office teams can use the same release in a browser.</p>
-                            <p>I set up GitHub Actions to run type checks, lint and tests before deploying to Azure App Service. I still work on the support desk, so I can follow a report from a colleague back through the interface, the API and the underlying records.</p>
+                            <p class="lead">I took Eskens Ops from a planning problem on the support desk to a platform used by 40+ colleagues every day.</p>
+                            <p>I worked with engineers and the helpdesk, designed the interface, built the Link2 integration and database, deployed the app and its AI services, and still support it. Across more than 30,000 job records, colleagues can now trace a store’s history, plan a return visit and discuss the ticket in one place.</p>
+                            <p>I still work on the support desk. When someone reports a problem, I can follow it from their screen through the API to the record that caused it, then check the fix with the person who raised it.</p>
                         </div>
                     </div>
 
                 </div>
             </section>
-
-            <!-- BACK -->
             <section class="section">
                 <div class="wrap scroll-reveal">
                     <div class="section-grid">
                         <h2 class="section-h2">Walkthrough</h2>
                         <div class="section-body">
-                            <p>Eskens Ops is an internal tool, so there's no public demo or repo. I'm happy to walk through it on a call.</p>
+                            <p>The production system is private. I’m happy to walk through the architecture, design decisions and sample workflows on a call.</p>
                             <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
                                 <a href="mailto:nathancoulthurst@hotmail.co.uk?subject=Eskens%20Ops" class="btn-primary">
                                     Email me
@@ -796,7 +818,7 @@ flowchart DIR
         }
         syncThemeIcons();
 
-        window.addEventListener('load', () => {
+        document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 const loader = document.getElementById('loader');
                 const content = document.getElementById('main-content');
@@ -871,7 +893,5 @@ flowchart DIR
             heroObs.observe(heroEl);
         }
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-    <script src="../assets/diagrams.js"></script>
 </body>
 </html>

@@ -28,3 +28,5 @@ what.png
 image[0-9].png
 IMAGE[0-9].png
 GEMINI_SESSION.md
+.vercel
+.env*

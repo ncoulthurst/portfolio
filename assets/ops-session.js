@@ -3,7 +3,10 @@
   const map = () => document.querySelector('.map-preview iframe')
   const ai = () => document.querySelector('iframe.ops-demo')
   const standalone = document.body.hasAttribute('data-playground')
-  let plan = {}, pending = false, ready = false
+  const previews = ['iframe.ops-demo','iframe.assistant-preview','iframe.messages-preview']
+  const frames = () => previews.map(selector=>document.querySelector(selector))
+  const ready = new Set(), pending = new Map()
+  let plan = {}
   const show = frame => {
     if (standalone) {
       map().parentElement.hidden = frame !== map()
@@ -16,10 +19,17 @@
     }
     frame.focus({preventScroll:true})
   }
-  function send() {
-    if (!ready) return
-    ai().contentWindow.postMessage({demo:'ops-v1',type:pending?'ask':'plan',plan}, '*')
-    pending=false
+  function send(frame) {
+    if (!ready.has(frame)) return
+    const message=pending.get(frame) || {type:'plan'}
+    frame.contentWindow.postMessage({demo:'ops-v1', ...message, plan}, '*')
+    pending.delete(frame)
+  }
+  function open(frame,message) {
+    if (!frame) return
+    pending.set(frame,message)
+    frame.loading='eager'
+    show(frame)
   }
   window.addEventListener('message', event => {
     const msg=event.data
@@ -27,15 +37,19 @@
     if (event.source===map()?.contentWindow && (msg.type==='plan'||msg.type==='ask')) {
       plan=Object.fromEntries(Object.entries(msg.plan||{}).filter(([id,time]) =>
         /^S1(?:0\d|1[0-7])$/.test(id) && typeof time==='string' && time.length<=48))
-      if (msg.type==='ask') {
-        pending=true
-        ai().loading='eager'
-        show(ai())
-      }
-      send()
-    } else if (event.source===ai()?.contentWindow) {
-      if (msg.type==='ready'){ready=true;send()}
-      if (msg.type==='map') show(map())
+      if (msg.type==='ask') open(ai(),{type:'ask'})
+      frames().forEach(send)
+      return
+    }
+    const views=frames()
+    const from=views.findIndex(frame=>frame?.contentWindow===event.source)
+    if (from<0) return
+    if (msg.type==='ready') {ready.add(views[from]);send(views[from])}
+    if (from===0 && msg.type==='map') show(map())
+    if (msg.type==='switch' && ((from===0 && msg.target===1)||(from===1 && msg.target===0))) {
+      const target=views[msg.target]
+      open(target,{type:'handoff',text:from===0 && typeof msg.text==='string'?msg.text.slice(0,320):null})
+      send(target)
     }
   })
   document.querySelectorAll('[data-show]').forEach(button=>{
