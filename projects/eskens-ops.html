@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eskens Ops · Nathan Coulthurst</title>
-    <meta name="description" content="How Nathan Coulthurst designed, built and supports Eskens Ops, a field service platform for 40+ daily users. Explore four team views, claim a sample job and ask about it in chat.">
+    <meta name="description" content="How Nathan Coulthurst designed and built Eskens Ops, a field service platform for 40+ daily users. Explore four team views, claim a sample job and ask about it in chat.">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
     <script>
@@ -547,7 +547,7 @@
                             <p class="cs-lede">As the sole developer, I designed and built the platform 40+ colleagues use every day to run field service across the UK.</p>
                             <p class="ops-summary">At Eskens Tinting Solutions, we maintain paint-tinting machines in hundreds of stores. Engineers, the helpdesk, planners and directors can follow the same job from the first call to the monthly report.</p>
                             <div class="cs-chips"><span class="cs-chip">Next.js</span><span class="cs-chip">React</span><span class="cs-chip">TypeScript</span><span class="cs-chip">shadcn/ui</span><span class="cs-chip">PostgreSQL</span><span class="cs-chip">Azure</span></div>
-                            <div class="ops-links"><a class="demo-link" href="#week">Explore My Week ↓</a><a class="demo-link" href="#ai">Explore the AI demos ↓</a></div>
+                            <div class="ops-links"><a class="demo-link" href="#route">Plan a route ↓</a><a class="demo-link" href="#ai">Explore the AI demos ↓</a></div>
                         </div>
                         <figure id="map" class="map-preview">
                             <iframe title="Explore the Eskens Ops field map with sample jobs" src="/assets/ops-field-map.html" sandbox="allow-scripts"></iframe>
@@ -598,19 +598,20 @@
                 </div>
             </section>
 
-            <section class="section" id="week">
-                <div class="wrap ops-cover">
-                    <div class="section-body">
+            <section class="section" id="route">
+                <div class="wrap">
+                    <div class="section-grid">
                         <h2 class="section-h2">Planning in the field</h2>
-                        <p class="lead">“I’m in Worthing tomorrow. What else can I pick up while I’m there?”</p>
-                        <p>I grouped jobs by store so engineers could see when one trip would cover two machines. They can request one job or both and give the planner a preferred day.</p>
-                        <p>In production, a phone without signal queues the request and sends it on reconnect. I give each request a unique key so a lost response and a retry can’t file the same claim twice.</p>
-                        <p>In My Week, open a visit to see its details or use Plan mode to add a job to a day.</p>
+                        <div class="section-body">
+                            <p class="lead">“I’m already heading to Worthing. Which other calls fit on the way?”</p>
+                            <p>I built a route planner that groups jobs at the same store into one stop. Engineers can add nearby calls and see how the order and mileage change before they commit to a route.</p>
+                            <p>Ops uses road distances and travel times when available. If the routing service goes down, the planner still works using straight-line estimates. This demo uses that fallback with fictional jobs.</p>
+                            <p><strong>Try it.</strong> Add Juniper Paint in Lewes to see how many miles it adds. Then choose <strong>First stop</strong> to measure just the distance between stores.</p>
+                        </div>
                     </div>
-                        <figure class="teams-preview">
-                            <iframe title="Eskens Ops · My week and sample team views" src="/assets/ops-teams.html" sandbox="allow-scripts"></iframe>
-
-                        </figure>
+                    <figure class="teams-preview">
+                        <iframe title="Plan a route with sample field service jobs" src="/assets/ops-teams.html" sandbox="allow-scripts" loading="lazy"></iframe>
+                    </figure>
                 </div>
             </section>
 
@@ -681,7 +682,7 @@
                         <div class="section-body">
                             <p class="lead">The postcode needs to be readable when someone is about to set off. The urgency needs to be visible before they open the job.</p>
                             <p>I gave the postcode its own line and put the call category next to the store. I use React, Tailwind and shared shadcn/ui components so the same ticket looks familiar in the helpdesk queue and inside a conversation.</p>
-                            <p>Engineers can install Ops on their phones and receive breakdown alerts with the app closed. Office teams use the same release in a browser.</p>
+                            <p>Engineers can install Ops on their phones and receive breakdown alerts with the app closed. If they claim a job without signal, the phone queues the request. I gave each request a unique key so a retry can’t create a duplicate. Office teams use the same release in a browser.</p>
                         </div>
                     </div>
 
@@ -720,9 +721,9 @@
                     <div class="section-grid">
                         <h2 class="section-h2">My role and impact</h2>
                         <div class="section-body">
-                            <p class="lead">I took Eskens Ops from a planning problem on the support desk to a platform used by 40+ colleagues every day.</p>
-                            <p>I worked with engineers and the helpdesk, designed the interface, built the Link2 integration and database, deployed the app and its AI services, and still support it. Across more than 30,000 job records, colleagues can now trace a store’s history, plan a return visit and discuss the ticket in one place.</p>
-                            <p>I still work on the support desk. When someone reports a problem, I can follow it from their screen through the API to the record that caused it, then check the fix with the person who raised it.</p>
+                            <p class="lead">I was the sole designer and developer of Eskens Ops, from the first job map to the production platform that 40+ colleagues use every day.</p>
+                            <p>I worked with engineers and planners to decide what to build, designed the interface, built the Link2 integration and database, and deployed the app and its AI services on Azure.</p>
+                            <p>Across more than 30,000 job records, teams can now trace a store’s history, plan a return visit and discuss the ticket in one place.</p>
                         </div>
                     </div>
 
@@ -764,7 +765,7 @@
                         <span class="footer-avatar">N</span>
                         <div class="footer-id-text">
                             <div class="footer-name">Nathan Coulthurst</div>
-                            <div class="footer-role">Technical Support Engineer<br>Leeds · Manchester (hybrid) · Remote</div>
+                            <div class="footer-role">Full-stack development &amp; product design<br>Leeds · Manchester (hybrid) · Remote</div>
                         </div>
                     </div>
                     <p class="footer-pitch">

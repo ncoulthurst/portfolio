@@ -40,11 +40,11 @@
 
 /* Platform overview and field workflow */
 
-.teams-preview iframe{display:block;width:100%;height:434px;border:1px solid var(--rule-strong);border-radius:16px;background:#f7f8f9}
+
 .ops-cover .cs-lede{font-weight:500;line-height:1.4;letter-spacing:-.025em;font-size:clamp(1.24rem,2vw,1.65rem);color:var(--ink)}
 .ops-summary{font-size:1rem;color:var(--mute);line-height:1.6;margin:1rem 0 0;max-width:55ch}
 .ops-links{display:flex;gap:1.3rem;flex-wrap:wrap;font-size:.95rem}
-#map,#week{scroll-margin-top:100px}
+#map,#route{scroll-margin-top:100px}
 .role-grid,.system-flow{display:grid;gap:1.8rem 3rem;margin-top:2.3rem}
 .role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .role-grid article{border-top:1px solid var(--rule-strong);padding-top:1.2rem}
@@ -63,9 +63,9 @@ main .section{padding:clamp(3.1rem,5.3vw,5rem) 0}
 .system-flow>div+div:before{content:'↓';left:50%;top:0;padding:0 6px}
 .follow-on{gap:.6rem}
 .ops-cover .cs-headline{margin-top:.8rem}
-.teams-preview iframe{height:423px}
+
 }
-@media(max-width:362px){.teams-preview iframe{height:505px}}
+
 
 .ops-gallery{align-items:stretch;margin-top:3rem;gap:2rem}
 .ops-gallery article{min-width:0;display:flex;flex-direction:column}
@@ -84,5 +84,7 @@ main .section{padding:clamp(3.1rem,5.3vw,5rem) 0}
 .try-sponge a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .try-sponge p+p,.preview-note{font-size:.9rem;color:var(--mute);margin:.35rem 0 0}
 .preview-note{line-height:1.55;margin-top:.85rem}
-.teams-preview iframe{height:568px;background:white}.teams-preview{position:relative}@media(max-width:899px){.teams-preview iframe{height:min(620px,78dvh);min-height:475px}}
+
 @media(min-width:1200px){.cs-hero .ops-cover{grid-template-columns:minmax(0,1fr) minmax(646px,1.38fr);gap:clamp(2rem,4vw,3.5rem)}}
+#route .teams-preview{margin:2rem 0 0}
+.teams-preview iframe{display:block;width:100%;height:clamp(560px,78dvh,810px);border:1px solid var(--rule-strong);border-radius:16px;background:white;scroll-margin-top:96px}
