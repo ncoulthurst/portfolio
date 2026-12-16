@@ -187,7 +187,7 @@ em,
     line-height: 1;
     letter-spacing: -0.05em;
 }
-.hero-headline .hl-accent { color: var(--accent); font-weight: 500; }
+.hero-headline .hl-accent { color: inherit; font-weight: 500; }
 .hero-polaroid,
 .dark .hero-polaroid {
     background: var(--surface);
@@ -313,7 +313,7 @@ em,
 
 /* ---------- Statement ---------- */
 .statement p { font-weight: 500; letter-spacing: -0.03em; color: var(--mute); }
-.word-reveal.is-visible .word.accent-word { color: var(--accent); font-style: normal; font-weight: 500; }
+.word-reveal.is-visible .word.accent-word { color: inherit; font-style: normal; font-weight: 500; }
 
 /* ---------- Footer ---------- */
 .dark .site-footer { background: #0E0D0C; }
@@ -340,10 +340,7 @@ em,
     .nav-cta .arr { display: inline-flex; background: transparent; color: var(--ink); }
 }
 
-/* Headline accent words: upright, in the accent colour */
-html h1 em, html h2 em, html h3 em,
-html .cs-headline em, html .ab-headline em, html .pj-headline em,
-html .section-h2 em, html .pj-card-foot h3 em, html .stat .stat-num em,
+html .stat .stat-num em,
 html .section-body .lead em, html .section-body .lead .quote-mark,
 html .video-cap .title { font-style: normal; color: var(--accent); }
 html .pj-card-numeral em,
@@ -383,4 +380,10 @@ html .footer-headline em { font-style: normal; color: var(--accent-on-dark); }
 .diagram-out .nodeLabel small { color: var(--mute); font-size: 0.8em; }
 @media (max-width: 699px) {
     .diagram { padding: 1rem; }
+}
+
+/* Titles use the heading colour on both light and dark surfaces. */
+:is(h1,h2,h3,h4,h5,h6,.hero-card-mark,.footer-headline,.word-reveal) :is(em,strong,span,b,i) {
+    color: inherit !important;
+    font-style: normal;
 }
