@@ -84,3 +84,5 @@ main .section{padding:clamp(3.1rem,5.3vw,5rem) 0}
 .try-sponge a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .try-sponge p+p,.preview-note{font-size:.9rem;color:var(--mute);margin:.35rem 0 0}
 .preview-note{line-height:1.55;margin-top:.85rem}
+.teams-preview iframe{height:568px;background:white}.teams-preview{position:relative}@media(max-width:899px){.teams-preview iframe{height:min(620px,78dvh);min-height:475px}}
+@media(min-width:1200px){.cs-hero .ops-cover{grid-template-columns:minmax(0,1fr) minmax(646px,1.38fr);gap:clamp(2rem,4vw,3.5rem)}}

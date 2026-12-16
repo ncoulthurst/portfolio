@@ -34,6 +34,7 @@
   window.addEventListener('message', event => {
     const msg=event.data
     if (!event.source || msg?.demo!=='ops-v1') return
+    if (event.source===document.querySelector('.teams-preview iframe')?.contentWindow && msg.type==='sponge') { ai().loading='eager';show(ai());return }
     if (event.source===map()?.contentWindow && (msg.type==='plan'||msg.type==='ask')) {
       plan=Object.fromEntries(Object.entries(msg.plan||{}).filter(([id,time]) =>
         /^S1(?:0\d|1[0-7])$/.test(id) && typeof time==='string' && time.length<=48))
