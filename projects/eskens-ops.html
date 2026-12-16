@@ -547,10 +547,10 @@
                             <p class="cs-lede">As the sole developer, I designed and built the platform 40+ colleagues use every day to run field service across the UK.</p>
                             <p class="ops-summary">At Eskens Tinting Solutions, we maintain paint-tinting machines in hundreds of stores. Engineers, the helpdesk, planners and directors can follow the same job from the first call to the monthly report.</p>
                             <div class="cs-chips"><span class="cs-chip">Next.js</span><span class="cs-chip">React</span><span class="cs-chip">TypeScript</span><span class="cs-chip">shadcn/ui</span><span class="cs-chip">PostgreSQL</span><span class="cs-chip">Azure</span></div>
-                            <div class="ops-links"><a class="demo-link" href="#map">Plan a visit ↓</a><a class="demo-link" href="#ai">Explore the AI demos ↓</a></div>
+                            <div class="ops-links"><a class="demo-link" href="#week">Explore My Week ↓</a><a class="demo-link" href="#ai">Explore the AI demos ↓</a></div>
                         </div>
-                        <figure class="teams-preview">
-                            <iframe title="Eskens Ops · My week and sample team views" src="/assets/ops-teams.html" sandbox="allow-scripts"></iframe>
+                        <figure id="map" class="map-preview">
+                            <iframe title="Explore the Eskens Ops field map with sample jobs" src="/assets/ops-field-map.html" sandbox="allow-scripts"></iframe>
 
                         </figure>
                     </div>
@@ -598,17 +598,17 @@
                 </div>
             </section>
 
-            <section class="section" id="map">
+            <section class="section" id="week">
                 <div class="wrap ops-cover">
                     <div class="section-body">
                         <h2 class="section-h2">Planning in the field</h2>
                         <p class="lead">“I’m in Worthing tomorrow. What else can I pick up while I’m there?”</p>
                         <p>I grouped jobs by store so engineers could see when one trip would cover two machines. They can request one job or both and give the planner a preferred day.</p>
                         <p>In production, a phone without signal queues the request and sends it on reconnect. I give each request a unique key so a lost response and a retry can’t file the same claim twice.</p>
-                        <p>Choose the pin marked 2 to request both jobs at one store.</p>
+                        <p>In My Week, open a visit to see its details or use Plan mode to add a job to a day.</p>
                     </div>
-                        <figure class="map-preview">
-                            <iframe title="Explore the Eskens Ops field map with sample jobs" src="/assets/ops-field-map.html" sandbox="allow-scripts"></iframe>
+                        <figure class="teams-preview">
+                            <iframe title="Eskens Ops · My week and sample team views" src="/assets/ops-teams.html" sandbox="allow-scripts"></iframe>
 
                         </figure>
                 </div>
@@ -667,8 +667,8 @@
                         </article>
                         <article>
                             <h3>Ask in the conversation</h3>
-                            <p>I put AI where people already work. Type <code>/assistant</code> in a group or direct message to ask about the linked ticket. Everyone in that conversation sees the answer.</p>
-                            <iframe class="messages-preview" title="Try a group chat or direct message" src="/assets/ops-demo.html#messages" sandbox="allow-scripts" loading="lazy"></iframe>
+                            <p>I put AI where people already work. Type <code>/assistant</code> in this group chat to ask about the linked ticket. Everyone in that conversation sees the answer.</p>
+                            <iframe class="messages-preview" title="Try a group chat with a linked ticket" src="/assets/ops-demo.html#messages" sandbox="allow-scripts" loading="lazy"></iframe>
                         </article>
                     </div>
                 </div>
