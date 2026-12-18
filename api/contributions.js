@@ -32,7 +32,8 @@ module.exports = async function handler(req,res) {
     for (const date of dates) {
       const values = calendars.map(c=>c.get(date))
       if (!values.every(Number.isInteger)) throw Error('Date mismatch')
-      if (values[0]+values[1]) days[date]=values
+      const total = values[0] + values[1]
+      if (total) days[date] = total
     }
     const start=dates[0], end=dates.at(-1)
     if ((Date.parse(end)-Date.parse(start))/86400000 !== dates.length-1) throw Error('Missing days')

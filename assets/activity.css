@@ -1,16 +1,12 @@
 #github{scroll-margin-top:110px}
 #github[hidden]{display:none}
 .activity-box{padding:clamp(1rem,3.2vw,2.6rem);background:var(--surface);border-radius:var(--radius-card);border:1px solid var(--rule)}
-.activity-head,.activity-links,.activity-foot,.activity-legend{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.5rem}
+.activity-head,.activity-foot,.activity-legend{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.5rem}
 .activity-head,.activity-foot{justify-content:space-between}
 .activity-head h2{font-size:clamp(1.32rem,2.3vw,2rem);line-height:1.15;letter-spacing:-.045em;font-weight:500;margin:0 0 .5rem}
 .activity-head time,.activity-grid,.activity-foot{color:var(--mute);font-size:.84rem;line-height:1.5}
-.activity-links a{font-size:.95rem;color:var(--mute)}
-.activity-links a:hover{color:var(--accent)}
-.activity-links strong{font-weight:550;color:var(--ink);margin-left:.35rem}
-.activity-grid{margin:1.7rem 0 1rem}
-.activity-weeks{display:grid;grid-template-columns:repeat(var(--weeks),minmax(0,1fr));grid-template-rows:1.65rem repeat(7,auto);gap:clamp(2px,.25vw,4px)}
-.activity-weeks + .activity-weeks{margin-top:1rem}
+.activity-grid{margin:1.7rem -.2rem 1rem;padding:.2rem;overflow-x:auto;scrollbar-width:thin}
+.activity-weeks{display:grid;min-width:690px;grid-template-columns:repeat(var(--weeks),minmax(0,1fr));grid-template-rows:1.65rem repeat(7,auto);gap:clamp(2px,.25vw,4px)}
 .activity-weeks span{grid-row:1;font-size:.77rem}
 .activity-weeks button,.activity-legend i{display:block;border:0;padding:0;border-radius:3px;aspect-ratio:1;width:100%;background:var(--surface-2)}
 .activity-weeks button{cursor:pointer;min-width:0}
@@ -30,7 +26,5 @@
 @media(max-width:720px){
   .activity-weeks button{border-radius:2px}
   .activity-head{gap:1.15rem}
-  .activity-links{gap:.8rem}
-  .activity-links a{font-size:.84rem}
   .activity-foot output{min-height:3em;width:100%}
 }
