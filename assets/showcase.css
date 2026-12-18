@@ -8,7 +8,8 @@
 .launch,.profiles,.section-title,.minor{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
 .launch{margin-top:2.15rem;gap:2rem;font-weight:500}
 .launch .btn-primary{padding:1.05rem 1.5rem}
-.profiles{font-size:.9rem;color:var(--mute);margin-top:1.75rem}
+.profiles{font-size:.9rem;color:var(--mute);margin-top:2rem;gap:1.75rem}
+.profiles a{display:inline-flex;align-items:center;min-height:44px}
 .profiles a:hover,.launch a:not(.btn-primary):hover,.minor:hover,.section-title a:hover,.ops-links a:hover{color:var(--accent)}
 .live-product{background:var(--surface);border:1px solid var(--rule-strong);border-radius:22px;padding:clamp(1rem,1.5vw,1.5rem);box-shadow:0 18px 52px -34px #1115}
 .preview-controls{display:flex;align-items:center;gap:3px;container-type:inline-size}
@@ -74,7 +75,8 @@ details p{max-width:70ch;margin:0 0 1.65rem;font-size:1.1rem}
     .launch .btn-primary{font-size:.95rem;padding:1rem 1.15rem}
     .compare article{padding:1.1rem}
     .outcomes dt{font-size:.87rem}
-    .profiles{margin-top:1.35rem}
+    .profiles{margin-top:1.25rem}
+    .outcomes dd{font-size:clamp(1.45rem,7.6vw,2rem)}
     .live-product iframe{height:485px}
 }
 @media(max-width:350px){
