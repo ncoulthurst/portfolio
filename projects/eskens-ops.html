@@ -658,7 +658,7 @@
                         <h3>From a lookup to the Assistant</h3>
                         <p>Ask Ops can pass a writing task to the Assistant with the original question filled in. I deployed GPT through Microsoft Foundry for work like drafting a customer update or investigating a recurring fault.</p>
                         <p>An engineer can describe a fault or add a photo. The Assistant can search manuals, FAQs, job sheets and previous tickets. It puts the most likely checks first and can show how often a fix worked in matching records.</p>
-                        <p>I kept access decisions on the server. Each lookup runs with the caller’s permissions. Director figures stay outside the Assistant’s tools, and a build check guards that boundary.</p>
+                        <p>GPT has no database credentials. It can call seven read-only tools. The server validates each request and checks the caller’s permissions. Finance and director reports sit outside those tools, and a build check guards that boundary.</p>
                     </div>
                     <div class="ops-gallery">
                         <article>
@@ -723,7 +723,7 @@
                         <div class="section-body">
                             <p class="lead">I was the sole designer and developer of Eskens Ops, from the first job map to the production platform that 40+ colleagues use every day.</p>
                             <p>I worked with engineers and planners to decide what to build, designed the interface, built the Link2 integration and database, and deployed the app and its AI services on Azure.</p>
-                            <p>Across more than 30,000 job records, teams can now trace a store’s history, plan a return visit and discuss the ticket in one place.</p>
+                            <p>Teams can search 30,000+ job records by store. I used the same data to automate monthly customer reports, saving eight hours a month. I’m now leading the rollout of Ops to our Netherlands division.</p>
                         </div>
                     </div>
 
@@ -765,11 +765,11 @@
                         <span class="footer-avatar">N</span>
                         <div class="footer-id-text">
                             <div class="footer-name">Nathan Coulthurst</div>
-                            <div class="footer-role">Full-stack development &amp; product design<br>Leeds · Manchester (hybrid) · Remote</div>
+                            <div class="footer-role">Full-Stack &amp; AI Developer<br>Leeds · Manchester (hybrid) · Remote</div>
                         </div>
                     </div>
                     <p class="footer-pitch">
-                        Hiring for a full-stack or product role? Get in touch.
+                        Hiring for a software or AI engineering role? Get in touch.
                     </p>
                     <div class="footer-actions">
                         <a href="mailto:nathancoulthurst@hotmail.co.uk?subject=Hello" class="footer-btn footer-btn-primary">
