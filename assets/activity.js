@@ -24,7 +24,7 @@
       const day=date.getUTCDay()
       if(day===0 && date.getUTCDate()<=7 && week<=step-2){
         const label=document.createElement('span')
-        label.style.gridColumn=week+1
+        label.style.gridColumn=(week+1)+' / span '+Math.min(3,step-week)
         label.textContent=month.format(date)
         row.append(label)
       }
@@ -59,7 +59,12 @@
     grid.onfocusout=reset
     reset()
     block.hidden=false
-    grid.scrollLeft=grid.scrollWidth
+    // Let a fingertip slide across the smaller cells without panning the page sideways.
+    grid.onpointermove=event=>{
+      if(event.pointerType!=='touch')return
+      const cell=document.elementFromPoint(event.clientX,event.clientY)
+      if(cell?.matches('.activity-weeks button'))detail.textContent=cell.getAttribute('aria-label')
+    }
   }
 
   async function load() {

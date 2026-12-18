@@ -11,10 +11,24 @@
 .profiles{font-size:.9rem;color:var(--mute);margin-top:1.75rem}
 .profiles a:hover,.launch a:not(.btn-primary):hover,.minor:hover,.section-title a:hover,.ops-links a:hover{color:var(--accent)}
 .live-product{background:var(--surface);border:1px solid var(--rule-strong);border-radius:22px;padding:clamp(1rem,1.5vw,1.5rem);box-shadow:0 18px 52px -34px #1115}
-.preview-controls{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
-.preview-controls button{font:500 .91rem/1.2 'Geist',sans-serif;color:var(--ink);padding:.72rem 1rem;background:transparent;border:0;border-radius:24px;cursor:pointer}
-.preview-controls button:hover{background:var(--rule)}
-.preview-controls button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.preview-controls{display:flex;align-items:center;gap:3px;container-type:inline-size}
+.preview-controls button{font:500 .91rem/1.2 'Geist',sans-serif;color:var(--ink);padding:.72rem 1rem;background:transparent;border:0;border-radius:999px;cursor:pointer}
+.preview-controls>button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fluid-tabs{display:flex;padding:4px;gap:4px;background:var(--bg-2);border:1px solid var(--rule);border-radius:999px;max-width:100%}
+.fluid-tabs button{position:relative;isolation:isolate;min-height:44px;color:var(--mute);padding:.75rem 1.05rem}
+.fluid-tabs button:is(:hover,[aria-pressed=true]){color:var(--ink)}
+.fluid-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.fluid-highlight{position:absolute;inset:0;border:1px solid #fff;background:linear-gradient(white,#fafafa);box-shadow:0 1px 3px #0002;border-radius:inherit;pointer-events:none}
+.dark .fluid-highlight{background:linear-gradient(#404040,#262626);border-color:#555}
+.fluid-label,.fluid-icon{display:flex;align-items:center;justify-content:center}
+.fluid-label{position:relative;white-space:nowrap;gap:.55rem;font-weight:600;letter-spacing:-.02em}
+@container(max-width:420px){
+  .fluid-tabs{width:100%;gap:0}
+  .preview-controls .fluid-tabs button{flex:1;padding:.6rem .25rem;font-size:.82rem}
+  .fluid-label{gap:.3rem}
+  .fluid-icon svg{width:16px}
+}
+@container(max-width:305px){.fluid-icon{display:none}}
 .live-product iframe,#ai [data-view] iframe{display:block;border:1px solid var(--rule);width:100%;border-radius:13px;background:var(--surface);height:clamp(440px,51vh,550px)}
 .live-product .preview-controls{margin:0 0 1rem}
 .live-product p,.live-product small{margin:1rem .45rem 0;font-size:.91rem;line-height:1.5;display:block}

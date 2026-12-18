@@ -12,6 +12,7 @@
     if (!panel) return
     document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el!==panel)
     document.querySelectorAll('[data-panel]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.panel===index)))
+    document.dispatchEvent(new CustomEvent('ops-panel',{detail:String(index)}))
     const frame=panel.matches('iframe')?panel:panel.querySelector('iframe')
     frame.loading='eager'
   }
