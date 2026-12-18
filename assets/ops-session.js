@@ -7,7 +7,20 @@
   const frames = () => previews.map(selector=>document.querySelector(selector))
   const ready = new Set(), pending = new Map()
   let plan = {}
+  const select = index => {
+    const panel = document.querySelector('[data-view="'+index+'"]')
+    if (!panel) return
+    document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el!==panel)
+    document.querySelectorAll('[data-panel]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.panel===index)))
+    const frame=panel.matches('iframe')?panel:panel.querySelector('iframe')
+    frame.loading='eager'
+  }
+  document.addEventListener('click', event => {
+    const button=event.target.closest('[data-panel]')
+    if (button) select(+button.dataset.panel)
+  })
   const show = frame => {
+    select([map(), ...frames()].indexOf(frame))
     if (standalone) {
       map().parentElement.hidden = frame !== map()
       ai().hidden = frame !== ai()

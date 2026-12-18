@@ -927,7 +927,7 @@
             font-size: 0.95rem;
             line-height: 1.55;
         }
-		
+
 		/* Shopify Icon, original green */
 		.cap-tile-icon .shopify-icon {
 			width: 32px;
@@ -1499,8 +1499,10 @@
         }
     </style>
     <link rel="stylesheet" href="assets/theme.css">
+    <link rel="stylesheet" href="/assets/showcase.css">
 </head>
 <body>
+    <script src="/assets/ops-session.js"></script>
 
     <div id="loader" aria-hidden="true">
         <div class="loader-glyph">N</div>
@@ -1541,74 +1543,36 @@
 
         <main>
 		<!-- ========== HERO ========== -->
-		<section class="hero" id="hero">
-			<div class="wrap">
-				<div class="hero-grid">
-					<div>
-						<h1 class="display hero-headline reveal d2">
-							I build software around<br>how teams work
-						</h1>
-
-						<div class="hero-actions reveal d4">
-							<a href="/projects" class="btn-primary">
-								View work
-								<span class="arr"><i data-lucide="arrow-up-right" class="icon-sm"></i></span>
-							</a>
-							<a href="mailto:nathancoulthurst@hotmail.co.uk" class="btn-ghost">
-								<i data-lucide="mail" class="icon-sm"></i>
-								Email me
-							</a>
-						</div>
-					</div>
-
-					<aside class="hero-polaroid reveal d3">
-						<div class="hero-card">
-							<span class="hero-card-tag">
-								<span class="pulse-on-dark" aria-hidden="true"></span>
-								Open to software &amp; AI roles
-							</span>
-
-							<div class="hero-card-mark">Nathan<em>.</em></div>
-
-							<div class="polaroid-actions">
-								<a href="https://www.linkedin.com/in/ncoulthurst/" class="polaroid-btn" aria-label="LinkedIn">
-									<svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-										<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-									</svg>
-								</a>
-								<a href="https://github.com/ncoulthurst" class="polaroid-btn" aria-label="GitHub">
-									<svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-										<path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.011-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-									</svg>
-								</a>
-							</div>
-						</div>
-
-						<div class="polaroid-caption">
-							I’m Nathan, a <strong>full-stack and AI developer</strong> in Leeds. At Eskens, a brief for a job map grew into a platform I built solo and now run for 40+ daily users.
-						</div>
-					</aside>
-				</div>
-			</div>
-		</section>
+		<section class="intro" id="hero">
+<div class="wrap">
+<div class="intro-grid">
+<div class="pitch">
+<p class="availability">Leeds · Open to software &amp; AI roles</p>
+<h1 class="display">I build software that businesses run on.</h1>
+<p>I’m Nathan, a full-stack and AI developer. Eskens asked for a job map. As the sole developer, I turned it into a platform for 40+ daily users. I’m now leading its rollout to the Netherlands.</p>
+<div class="launch"><a class="btn-primary" href="/projects/eskens-ops">Explore Eskens Ops ↗</a><a href="mailto:nathancoulthurst@hotmail.co.uk">Email me</a></div>
+<div class="profiles"><a href="https://github.com/ncoulthurst">GitHub ↗</a><a href="https://www.linkedin.com/in/ncoulthurst/">LinkedIn ↗</a></div>
+</div>
+<div class="live-product">
+<div class="preview-controls" role="group" aria-label="Explore Eskens Ops"><button type="button" data-panel="0" aria-pressed="true">Job map</button><button type="button" data-panel="1" aria-pressed="false">Ask Ops</button><button type="button" data-panel="2" aria-pressed="false">Assistant</button></div>
+<div class="map-preview" data-view="0"><iframe src="/assets/ops-field-map.html" sandbox="allow-scripts" title="Explore fictional jobs on the Eskens Ops map"></iframe></div>
+<iframe hidden data-view="1" class="ops-demo" loading="lazy" src="/assets/ops-demo.html#ask" sandbox="allow-scripts" title="Ask Ops about the sample jobs"></iframe>
+<iframe hidden data-view="2" class="assistant-preview" loading="lazy" src="/assets/ops-demo.html#assistant" sandbox="allow-scripts" title="Investigate a sample fault"></iframe>
+<p>Claim a job, then try “What have I got planned?” in Ask Ops.</p>
+<small>Fictional jobs · Simulated responses</small>
+</div></div>
+<dl class="outcomes"><div><dt>Daily users</dt><dd>40+</dd></div><div><dt>Job records</dt><dd>30,000+</dd></div><div><dt>Saved each month on reporting</dt><dd>8 hrs</dd></div><div><dt>Faster timestamp processing</dt><dd>12×</dd></div></dl>
+</div>
+</section>
 
             <!-- ========== FEATURED PROJECT (moved up, first section after hero) ========== -->
-            <section class="section" id="work">
+            <section class="section" id="work"><div class="wrap section-title"><h2 class="section-h2">Selected work</h2><a href="/projects">All projects ↗</a></div>
                 <div class="wrap">
                     <a href="/projects/eskens-ops" class="feat-card scroll-reveal">
-                        <div class="feat-visual">
-                            <div class="feat-visual-inner">
-                                <div class="feat-visual-meta">
-                                    <span class="badge">In daily use</span>
-                                    <span>Eskens →</span>
-                                </div>
-                                <div class="feat-numeral">01</div>
-                            </div>
-                        </div>
-                        <div class="feat-foot">
+                        <div class="portfolio-shot"><img loading="lazy" src="/assets/field-run.jpg" alt="The route planner grouping jobs by store and calculating the run"></div><div class="feat-foot">
                             <div>
                                 <h3>Eskens Ops</h3>
-                                <p class="blurb">I designed, built and rolled out a UK field service platform for 40+ daily users. It connects helpdesk tickets, engineers’ schedules and monthly reporting across 30,000+ job records.</p>
+                                <p class="blurb">How a single job map grew into a shared workspace for field engineers, planners and the helpdesk. Try the route planner or follow a ticket into a group chat.</p>
                             </div>
                             <div>
                                 <div class="stack-row">
@@ -1625,19 +1589,10 @@
                     </a>
 
                     <a href="/projects/ai-video-engine" class="feat-card scroll-reveal" style="margin-top: 1.5rem;">
-                        <div class="feat-visual">
-                            <div class="feat-visual-inner">
-                                <div class="feat-visual-meta">
-                                    <span class="badge">Personal project</span>
-                                    <span>2026 →</span>
-                                </div>
-                                <div class="feat-numeral">02</div>
-                            </div>
-                        </div>
-                        <div class="feat-foot">
+                        <div class="portfolio-shot"><img loading="lazy" src="/assets/engine-samples/CastGrid.png" alt="A rendered graphic from the documentary engine"></div><div class="feat-foot">
                             <div>
-                                <h3>Sequencely - AI Video Production Engine</h3>
-                                <p class="blurb">A Flask app that chains Groq Llama 70B and Gemini 2.5 to turn a title into a finished documentary, with research, script, voiceover, 60+ animated graphic templates and a Premiere-style editor.</p>
+                                <h3>Sequencely</h3>
+                                <p class="blurb">I built a Python pipeline that turns a brief into a narrated storyboard, then a React editor for cutting footage and rendering data-driven graphics.</p>
                             </div>
                             <div>
                                 <div class="stack-row">
@@ -1708,7 +1663,7 @@
                     <div class="cap-grid scroll-reveal">
                         <div class="cap-head">
                             <h2 class="display">What I Build</h2>
-                        <p>Things I've built and shipped, at work and in my own time.</p>
+                        <p>From the interface an engineer uses on site to the services keeping it up to date.</p>
                         </div>
 
                         <div class="cap-tiles">
@@ -1721,7 +1676,7 @@
                             <div class="cap-tile">
                                 <div class="cap-tile-icon"><i data-lucide="sparkles"></i></div>
                                 <h3>AI Systems</h3>
-                                <p>I deployed GPT through Microsoft Foundry and connected it to ticket history in Eskens Ops. For Sequencely I built a Flask pipeline that turns a title into a narrated video with Remotion.</p>
+                                <p>I use Jev to recognise routine questions and TypeScript to look up the answer. For fault diagnosis, I deployed GPT through Microsoft Foundry with seven read-only tools.</p>
                             </div>
 
                             <div class="cap-tile">
@@ -1735,7 +1690,7 @@
                                     <svg class="shopify-icon" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="Shopify"><path d="M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136-1.275-1.274-1.439-1.411c-.045-.037-.075-.057-.121-.074l-.914 21.104h.023zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141 0 1.232 3.24 1.715 3.24 4.629 0 2.295-1.44 3.76-3.406 3.76-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066c.675 0 .975-.545.975-.932 0-1.619-2.654-1.694-2.654-4.359-.034-2.237 1.571-4.416 4.827-4.416 1.257 0 1.875.361 1.875.361l-.945 2.715-.02.01zM11.17.83c.136 0 .271.038.405.135-.984.465-2.064 1.639-2.508 3.992-.656.213-1.293.405-1.889.578C7.697 3.75 8.951.84 11.17.84V.83zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736.466-1.777 1.333-2.645 2.085-2.971.193.501.309 1.176.309 2.1zm.539-2.234c.694.074 1.141.867 1.429 1.755-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871v.002zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0 8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674-.675.213-.694.232-.772.87-.075.462-1.83 14.063-1.83 14.063L15.009 24l.927-21.166z"/></svg>
                                 </div>
                                 <h3>Web &amp; Shopify</h3>
-                                <p>I built and maintain the eskensonline.com Shopify store and the Eskens corporate website, with custom JavaScript and theme-level design.</p>
+                                <p>I built and maintain the eskensonline.com Shopify store, with custom JavaScript and theme-level design.</p>
                             </div>
                         </div>
                     </div>
@@ -1753,9 +1708,10 @@
                         <article class="work-row">
                             <div class="title-block">
                                 <span class="stack">Eskens Tinting Solutions</span>
-                                <h3>Technical Support / IT Systems Engineer</h3>
+                                <h3>Eskens Ops · Sole developer</h3>
+                                <span class="stack">Technical Support / IT Systems Engineer</span>
                             </div>
-                            <p>I built and run Eskens Ops. I automated monthly customer reports, saving eight hours a month, and extended the platform into the warehouse to track PC stock with NFC. I also provide second-line support across 300+ retail sites.</p>
+                            <p>I automated monthly customer reports, saving eight hours a month, and extended the platform into the warehouse to track PC stock with NFC. I also provide second-line support across 300+ retail sites.</p>
                             <div class="year">Present</div>
                             <div class="arrow-cell"><i data-lucide="arrow-up-right" class="icon-md"></i></div>
                         </article>
@@ -1839,7 +1795,7 @@
     </footer>
 
     <script>
-        lucide.createIcons();
+        window.lucide?.createIcons();
 
         function syncThemeIcons() {
             const isDark = document.documentElement.classList.contains('dark');
@@ -1866,12 +1822,12 @@
             burger.innerHTML = isOpen
                 ? '<i data-lucide="x" class="icon-md"></i>'
                 : '<i data-lucide="menu" class="icon-md"></i>';
-            lucide.createIcons();
+            window.lucide?.createIcons();
         });
         mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
             mobileMenu.classList.remove('open');
             burger.innerHTML = '<i data-lucide="menu" class="icon-md"></i>';
-            lucide.createIcons();
+            window.lucide?.createIcons();
         }));
 
         const themeBtn = document.getElementById('theme-toggle');
@@ -1881,7 +1837,7 @@
             root.classList.toggle('dark', nextDark);
             root.style.colorScheme = nextDark ? 'dark' : 'light';
             try { localStorage.setItem('nc-theme', nextDark ? 'dark' : 'light'); } catch (e) {}
-            lucide.createIcons();
+            window.lucide?.createIcons();
             syncThemeIcons();
         });
 

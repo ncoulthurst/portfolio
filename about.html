@@ -618,7 +618,7 @@
                                 A bit about me
                             </h1>
                             <p class="ab-lede reveal d3">
-                                I’m a full-stack and AI developer based in Leeds. I’m looking for a software or AI engineering role where I can work directly with users and own what I ship.
+                                I’m a full-stack and AI developer in Leeds. I like working close enough to users to see what happens after I release a feature.
                             </p>
                         </div>
                     </div>
@@ -644,7 +644,7 @@
                             <div class="name-block">
                                 <div class="name">Nathan</div>
                                 <p>
-                                    The original brief at Eskens was simple. Give field engineers a map of open jobs. Once they could see nearby work, they needed to claim it, plan a route and share updates with the helpdesk. I designed and built <a href="/projects/eskens-ops" style="color: var(--accent); font-weight: 500;">Eskens Ops</a> around those decisions. More than 40 colleagues use it every day.
+                                    At Eskens, field engineers took over scheduling. I worked with them and the planners to understand what they needed from a job map. Once they could see nearby work, they needed to claim it, plan a route and share updates with the helpdesk. I designed and built <a href="/projects/eskens-ops" style="color: var(--accent); font-weight: 500;">Eskens Ops</a> around those decisions. More than 40 colleagues use it every day.
                                 </p>
                                 <p>
                                     I run the platform on Azure and I’m leading its rollout to our Netherlands division. My degree in Computer Security shapes how I build AI features. For example, the GPT assistant can look up a ticket through a read-only tool, but it never gets direct access to the database.</p>
@@ -679,7 +679,7 @@
                     <div class="section-head">
                         <h2 class="section-h2">How I <em>work</em></h2>
                         <div class="section-body">
-                            <p>At Eskens, compiling monthly customer reports took eight hours each month. The data was already in Ops, so I automated the reports and gave customers a link to view them.</p>
+                            <p>Compiling monthly customer reports took eight hours each month. The data was already in Ops, so I automated the reports and gave customers a link to view them.</p>
                             <p>I start with the decision someone needs to make. For a field engineer, that might be “What else can I do while I’m in this area?” That question shaped the map, the job data behind it and the way claims work when a phone loses signal.</p>
                         </div>
                     </div>
@@ -762,7 +762,7 @@
     </footer>
 
     <script>
-        lucide.createIcons();
+        window.lucide?.createIcons();
 
         function syncThemeIcons() {
             const isDark = document.documentElement.classList.contains('dark');
@@ -789,12 +789,12 @@
             burger.innerHTML = isOpen
                 ? '<i data-lucide="x" class="icon-md"></i>'
                 : '<i data-lucide="menu" class="icon-md"></i>';
-            lucide.createIcons();
+            window.lucide?.createIcons();
         });
         mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
             mobileMenu.classList.remove('open');
             burger.innerHTML = '<i data-lucide="menu" class="icon-md"></i>';
-            lucide.createIcons();
+            window.lucide?.createIcons();
         }));
 
         const themeBtn = document.getElementById('theme-toggle');
@@ -804,7 +804,7 @@
             root.classList.toggle('dark', nextDark);
             root.style.colorScheme = nextDark ? 'dark' : 'light';
             try { localStorage.setItem('nc-theme', nextDark ? 'dark' : 'light'); } catch (e) {}
-            lucide.createIcons();
+            window.lucide?.createIcons();
             syncThemeIcons();
         });
 
